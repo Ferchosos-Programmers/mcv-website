@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Planes | Admin MCV</title>
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="icon" href="../assets/img/logo.ico" type="image/x-icon" />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <a href="dashboard.html" class="sidebar-brand">MCV Admin</a>
+      <ul class="sidebar-nav">
+        <li class="nav-item-admin">
+          <a href="dashboard.html" class="nav-link-admin">
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="proyectos.html" class="nav-link-admin">
+            <i class="bi bi-folder"></i> Proyectos
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="clientes.html" class="nav-link-admin">
+            <i class="bi bi-people"></i> Clientes
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="mensajes.html" class="nav-link-admin">
+            <i class="bi bi-envelope"></i> Mensajes
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="planes.html" class="nav-link-admin active">
+            <i class="bi bi-tag"></i> Planes
+          </a>
+        </li>
+        <li class="nav-item-admin mt-4">
+          <a href="configuracion.html" class="nav-link-admin">
+            <i class="bi bi-gear"></i> Configuración
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="#" id="logoutBtn" class="nav-link-admin text-danger">
+            <i class="bi bi-box-arrow-left"></i> Cerrar Sesión
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- HEADER -->
+      <header
+        class="admin-header d-flex flex-wrap justify-content-between align-items-center gap-3"
+      >
+        <div>
+          <h2 class="admin-title">Gestión de Planes</h2>
+          <p class="text-muted mb-0">
+            Administra los precios y características de tus servicios
+          </p>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <!-- Filters Group -->
+          <div class="btn-group shadow-sm" role="group">
+            <button
+              type="button"
+              class="btn btn-light border active"
+              onclick="filterPlans('all')"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              class="btn btn-light border"
+              onclick="filterPlans('software')"
+            >
+              Software
+            </button>
+          </div>
+
+          <button
+            class="btn btn-primary d-flex align-items-center"
+            data-bs-toggle="modal"
+            data-bs-target="#addPlanModal"
+            style="background: var(--primary-blue); border: none"
+          >
+            <i class="bi bi-plus-lg me-2"></i> Nuevo Plan
+          </button>
+        </div>
+      </header>
+
+      <!-- TABLE CARD -->
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0 table-hover">
+              <thead class="bg-light">
+                <tr>
+                  <th class="ps-4 border-0 py-3">Nombre</th>
+                  <th class="border-0 py-3">Precio</th>
+                  <th class="border-0 py-3">Periodo</th>
+                  <th class="border-0 py-3">Categoría</th>
+                  <th class="border-0 py-3">Destacado</th>
+                  <th class="pe-4 border-0 text-end py-3">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="planesTableBody">
+                <!-- JS Will Populate This -->
+                <tr>
+                  <td colspan="6" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                      <span class="visually-hidden">Cargando...</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Create/Edit Plan Modal -->
+    <div class="modal fade" id="addPlanModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+          <div class="modal-header border-0 pb-0 ps-4 pe-4 pt-4">
+            <h5 class="modal-title fw-bold font-serif" id="modalTitle">
+              Nuevo Plan de Servicio
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <form id="addPlanForm">
+              <input type="hidden" id="planId" />
+
+              <div class="row g-3">
+                <!-- Basic Info -->
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-uppercase"
+                    >Nombre del Plan</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control bg-light border-0 py-2"
+                    id="planName"
+                    placeholder="Ej: Básico"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold small text-uppercase"
+                    >Categoría</label
+                  >
+                  <select
+                    class="form-select bg-light border-0 py-2"
+                    id="planCategory"
+                    required
+                  >
+                    <option value="software">Desarrollo de Software</option>
+                  </select>
+                </div>
+
+                <!-- Pricing -->
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small text-uppercase"
+                    >Precio</label
+                  >
+                  <input
+                    type="number"
+                    step="0.01"
+                    class="form-control bg-light border-0 py-2"
+                    id="planPrice"
+                    required
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small text-uppercase"
+                    >Moneda</label
+                  >
+                  <select
+                    class="form-select bg-light border-0 py-2"
+                    id="planCurrency"
+                  >
+                    <option value="$">$ (USD)</option>
+                    <option value="€">€ (EUR)</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-bold small text-uppercase"
+                    >Periodo</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control bg-light border-0 py-2"
+                    id="planPeriod"
+                    placeholder="Ej: /proyecto"
+                    required
+                  />
+                </div>
+
+                <!-- Featured Toggle -->
+                <div class="col-12">
+                  <div class="form-check form-switch ps-5">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="planFeatured"
+                      style="transform: scale(1.3); margin-left: -2.5em"
+                    />
+                    <label
+                      class="form-check-label fw-medium ms-2"
+                      for="planFeatured"
+                      >Marcar como Plan Popular</label
+                    >
+                  </div>
+                </div>
+
+                <!-- Features List -->
+                <div class="col-12 mt-3">
+                  <label class="form-label fw-bold small text-uppercase mb-2"
+                    >Características</label
+                  >
+                  <small class="text-muted d-block mb-2"
+                    >Ingresa una característica por línea. Usa <code>*</code> al
+                    inicio para marcar como "No Incluido".</small
+                  >
+                  <textarea
+                    class="form-control bg-light border-0"
+                    id="planFeatures"
+                    rows="6"
+                    placeholder="Característica A&#10;Característica B&#10;*Característica C (No incluido)"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                <button
+                  type="button"
+                  class="btn btn-light me-2 rounded-pill px-4"
+                  data-bs-dismiss="modal"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-primary rounded-pill px-4 fw-bold"
+                  style="background: var(--primary-blue); border: none"
+                >
+                  Guardar Plan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/planes.js"></script>
+
+    <script>
+      function filterPlans(cat) {
+        const rows = document.querySelectorAll("#planesTableBody tr");
+        document
+          .querySelectorAll(".btn-group .btn")
+          .forEach((b) => b.classList.remove("active"));
+        event.target.classList.add("active");
+
+        rows.forEach((row) => {
+          if (cat === "all" || row.dataset.category === cat) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

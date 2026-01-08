@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mensajes Recibidos | Admin MCV</title>
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="icon" href="../assets/img/logo.ico" type="image/x-icon" />
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <a href="dashboard.html" class="sidebar-brand"> MCV Admin </a>
+      <ul class="sidebar-nav">
+        <li class="nav-item-admin">
+          <a href="dashboard.html" class="nav-link-admin">
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="proyectos.html" class="nav-link-admin">
+            <i class="bi bi-folder"></i> Proyectos
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="clientes.html" class="nav-link-admin">
+            <i class="bi bi-people"></i> Clientes
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="mensajes.html" class="nav-link-admin active">
+            <i class="bi bi-envelope"></i> Mensajes
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="planes.html" class="nav-link-admin">
+            <i class="bi bi-tag"></i> Planes
+          </a>
+        </li>
+        <li class="nav-item-admin mt-4">
+          <a href="configuracion.html" class="nav-link-admin">
+            <i class="bi bi-gear"></i> Configuración
+          </a>
+        </li>
+        <li class="nav-item-admin">
+          <a href="#" id="logoutBtn" class="nav-link-admin text-danger">
+            <i class="bi bi-box-arrow-left"></i> Cerrar Sesión
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="admin-header">
+        <div>
+          <h2 class="admin-title">Bandeja de Entrada</h2>
+          <p class="text-muted">
+            Gestiona los mensajes enviados desde el sitio web
+          </p>
+        </div>
+        <div>
+          <!-- Optional: Refresh/Export buttons could go here -->
+        </div>
+      </header>
+
+      <!-- MESSAGES TABLE -->
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0 table-hover">
+              <thead class="bg-light">
+                <tr>
+                  <th class="ps-4 border-0">Fecha</th>
+                  <th class="border-0">Remitente</th>
+                  <th class="border-0">Servicio</th>
+                  <th class="border-0" style="width: 40%">Mensaje</th>
+                  <th class="pe-4 border-0 text-end">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="messagesTableBody">
+                <!-- Messages will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-top-0 py-3">
+          <!-- Simple Pagination (Static for now) -->
+          <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-end mb-0">
+              <li class="page-item disabled">
+                <a class="page-link" href="#">Anterior</a>
+              </li>
+              <li class="page-item active">
+                <a class="page-link" href="#">1</a>
+              </li>
+              <li class="page-item">
+                <a class="page-link" href="#">Siguiente</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+
+    <!-- MESSAGE MODAL (Modern & ElegantRedesign) -->
+    <div
+      class="modal fade"
+      id="viewMessageModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+          <!-- Header -->
+          <div
+            class="modal-header border-0 p-4 text-white"
+            style="
+              background: linear-gradient(135deg, #0a2463 0%, #1e3a8a 100%);
+            "
+          >
+            <div class="d-flex align-items-center">
+              <div
+                class="rounded-circle bg-white bg-opacity-25 d-flex align-items-center justify-content-center me-3"
+                style="width: 48px; height: 48px"
+              >
+                <i class="bi bi-envelope-open-fill fs-4 text-warning"></i>
+              </div>
+              <div>
+                <h5
+                  class="modal-title fw-bold mb-0"
+                  style="letter-spacing: 0.5px"
+                >
+                  Detalle del Mensaje
+                </h5>
+                <small class="opacity-75" id="modalDate"></small>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <!-- Body -->
+          <div class="modal-body p-0">
+            <div class="row g-0">
+              <!-- Sidebar Info (Left on Large Screens) -->
+              <div class="col-lg-4 bg-light p-4 border-end">
+                <div class="text-center mb-4">
+                  <div
+                    class="avatar-circle mx-auto mb-3 d-flex align-items-center justify-content-center fw-bold fs-2 text-white shadow-sm"
+                    style="
+                      width: 80px;
+                      height: 80px;
+                      background: #d4af37;
+                      border-radius: 50%;
+                    "
+                  >
+                    <i class="bi bi-person"></i>
+                  </div>
+                  <h5 class="fw-bold text-dark mb-1" id="modalSenderName">
+                    Nombe
+                  </h5>
+                  <p class="text-muted small mb-0" id="modalSenderEmail">
+                    email@example.com
+                  </p>
+                  <p class="text-muted small" id="modalSenderPhone">+593 ...</p>
+                </div>
+
+                <div
+                  class="card border-0 bg-white shadow-sm rounded-3 p-3 mb-3"
+                >
+                  <small
+                    class="text-uppercase text-muted fw-bold"
+                    style="font-size: 0.7rem; letter-spacing: 1px"
+                    >Servicio de Interés</small
+                  >
+                  <div class="mt-2">
+                    <span
+                      id="modalService"
+                      class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-10 rounded-pill px-3 py-2 fw-normal fs-6"
+                    >
+                      Servicio
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Main Content & Reply (Right) -->
+              <div class="col-lg-8 p-4 d-flex flex-column">
+                <!-- Message Text -->
+                <div class="flex-grow-1 mb-4">
+                  <h6 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-chat-quote-fill me-2 opacity-50"></i>Mensaje
+                    del Cliente
+                  </h6>
+                  <div
+                    class="p-4 rounded-3 bg-light border border-light"
+                    style="position: relative"
+                  >
+                    <p
+                      id="modalMessageBody"
+                      class="text-secondary mb-0"
+                      style="line-height: 1.6; font-size: 1.05rem"
+                    ></p>
+                  </div>
+                </div>
+
+                <!-- Reply Section -->
+                <div class="mt-auto">
+                  <h6
+                    class="fw-bold text-dark mb-2 small text-uppercase"
+                    style="letter-spacing: 1px"
+                  >
+                    Redactar Respuesta
+                  </h6>
+                  <div class="position-relative">
+                    <textarea
+                      class="form-control bg-white border shadow-sm rounded-3 p-3 mb-3"
+                      id="replyText"
+                      rows="4"
+                      placeholder="Escribe aquí tu respuesta profesional..."
+                      style="resize: none; font-size: 0.95rem"
+                    ></textarea>
+                    <div class="d-flex gap-2 justify-content-end">
+                      <button
+                        type="button"
+                        class="btn btn-light text-muted border"
+                        data-bs-dismiss="modal"
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        id="btnSendWhatsapp"
+                        class="btn btn-success text-white px-3 shadow-sm d-flex align-items-center"
+                      >
+                        <i class="bi bi-whatsapp me-2"></i> WhatsApp
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Logic -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/mensajes.js"></script>
+  </body>
+</html>

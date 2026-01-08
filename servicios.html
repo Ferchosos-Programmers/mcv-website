@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Servicios | MCV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="icon" href="assets/img/logo.ico" type="image/x-icon" />
+
+    <!-- Estilos globales -->
+    <link rel="stylesheet" href="css/global.css" />
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/servicios.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark shadow">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">MCV</a>
+
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="menu" class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="historia.html">Historia</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="servicios.html">Servicios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="proyectos.html">Proyectos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="precios.html">Precios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="clientes.html">Clientes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contacto.html">Contacto</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a
+                class="btn-login-square"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#loginModal"
+              >
+                <i class="bi bi-person-circle"></i> Iniciar Sesión
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section hero-inner text-white text-center">
+      <div class="container">
+        <h1 class="fw-bold display-4">Nuestros Servicios</h1>
+        <p class="lead">
+          Soluciones avanzadas en desarrollo de software especializado
+        </p>
+      </div>
+    </section>
+
+    <!-- SERVICIOS PRINCIPALES -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2
+          class="text-center fw-bold mb-2 section-title"
+          style="color: #002858"
+        >
+          Nuestras Soluciones de Software
+        </h2>
+        <p class="text-center text-muted mb-5">
+          Desarrollamos tecnología de vanguardia adaptada a tus necesidades
+        </p>
+
+        <div class="services-grid">
+          <!-- Card 1: Desarrollo Web -->
+          <div class="service-card-modern">
+            <div class="card-glow"></div>
+            <div class="card-icon-wrapper">
+              <i class="bi bi-window-sidebar"></i>
+            </div>
+            <h3>Sitios Web Corporativos</h3>
+            <p>
+              Interfaces modernas, responsivas y optimizadas para convertir
+              visitantes en clientes potenciales.
+            </p>
+          </div>
+
+          <!-- Card 2: Dashboards -->
+          <div class="service-card-modern">
+            <div class="card-glow"></div>
+            <div class="card-icon-wrapper">
+              <i class="bi bi-speedometer2"></i>
+            </div>
+            <h3>Paneles de Control</h3>
+            <p>
+              Sistemas administrativos avanzados con visualización de datos en
+              tiempo real y gestión de roles.
+            </p>
+          </div>
+
+          <!-- Card 3: CRM -->
+          <div class="service-card-modern">
+            <div class="card-glow"></div>
+            <div class="card-icon-wrapper">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <h3>Sistemas CRM</h3>
+            <p>
+              Optimiza la relación con tus clientes y automatiza el seguimiento
+              de ventas y proyectos.
+            </p>
+          </div>
+
+          <!-- Card 4: Pagos -->
+          <div class="service-card-modern">
+            <div class="card-glow"></div>
+            <div class="card-icon-wrapper">
+              <i class="bi bi-credit-card-2-front"></i>
+            </div>
+            <h3>Pasarelas de Pago</h3>
+            <p>
+              Integración segura con PayPal, PayPhone y más para recibir pagos
+              online sin fricciones.
+            </p>
+          </div>
+
+          <!-- Card 5: PDFs -->
+          <div class="service-card-modern">
+            <div class="card-glow"></div>
+            <div class="card-icon-wrapper">
+              <i class="bi bi-file-earmark-pdf"></i>
+            </div>
+            <h3>Automatización PDF</h3>
+            <p>
+              Generación automática de contratos, facturas y reportes con diseño
+              profesional corporativo.
+            </p>
+          </div>
+
+          <!-- Card 6: WhatsApp -->
+          <div class="service-card-modern">
+            <div class="card-glow"></div>
+            <div class="card-icon-wrapper">
+              <i class="bi bi-whatsapp"></i>
+            </div>
+            <h3>WhatsApp Integration</h3>
+            <p>
+              Automatiza la comunicación con tus clientes integrando WhatsApp
+              directamente en tus flujos.
+            </p>
+          </div>
+
+          <!-- Card 7: Custom Apps -->
+          <div class="service-card-modern">
+            <div class="card-glow"></div>
+            <div class="card-icon-wrapper">
+              <i class="bi bi-laptop"></i>
+            </div>
+            <h3>Aplicaciones a Medida</h3>
+            <p>
+              Soluciones de software personalizadas diseñadas para resolver los
+              desafíos únicos de tu negocio.
+            </p>
+          </div>
+
+          <!-- Card 8: Consultoría -->
+          <div class="service-card-modern">
+            <div class="card-glow"></div>
+            <div class="card-icon-wrapper">
+              <i class="bi bi-lightbulb"></i>
+            </div>
+            <h3>Consultoría TI</h3>
+            <p>
+              Asesoría estratégica en arquitectura de software y selección de
+              tecnologías de última generación.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS DESTACADAS -->
+    <section class="py-5">
+      <div class="container">
+        <h2 class="text-center fw-bold mb-5" style="color: #002858">
+          ¿Por Qué Elegirnos?
+        </h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bi bi-award"></i>
+              </div>
+              <h4 class="fw-bold">Experiencia Profesional</h4>
+              <p>
+                Equipo altamente capacitado con años de experiencia en el sector
+                tecnológico y de desarrollo de software
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bi bi-gear"></i>
+              </div>
+              <h4 class="fw-bold">Soluciones Personalizadas</h4>
+              <p>
+                Adaptamos cada proyecto a las necesidades específicas de tu
+                empresa o negocio
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bi bi-headset"></i>
+              </div>
+              <h4 class="fw-bold">Soporte 24/7</h4>
+              <p>
+                Atención al cliente disponible en todo momento para resolver
+                cualquier inconveniente
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bi bi-lightning"></i>
+              </div>
+              <h4 class="fw-bold">Tecnología de Punta</h4>
+              <p>
+                Utilizamos las últimas tecnologías y mejores prácticas del
+                mercado
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <h4 class="fw-bold">Seguridad Garantizada</h4>
+              <p>
+                Todos nuestros sistemas cumplen con los más altos estándares de
+                seguridad
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="feature-card text-center">
+              <div class="feature-icon">
+                <i class="bi bi-cash-coin"></i>
+              </div>
+              <h4 class="fw-bold">Precios Competitivos</h4>
+              <p>
+                Ofrecemos las mejores soluciones al mejor precio del mercado
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section text-white text-center py-5">
+      <div class="container">
+        <h2 class="fw-bold mb-3">¿Listo para Transformar tu Negocio?</h2>
+        <p class="lead mb-4">
+          Contáctanos hoy y descubre cómo podemos ayudarte a alcanzar tus
+          objetivos
+        </p>
+        <a href="contacto.html" class="btn btn-gold btn-lg"
+          >Solicitar Cotización</a
+        >
+      </div>
+    </section>
+
+    <!-- SERVICES GRID -->
+    <!-- (Content in between remains unchanged, ensuring start/end line matching is correct) -->
+    <!-- Actually, I should use multiple chunks or be careful. The user wants to replace nav and footer. 
+         Replacing huge chunk carrying content I don't want to change is risky if I don't read it fresh. 
+         I will Replace NAVBAR first, then Footer. -->
+
+    <!-- FOOTER -->
+    <footer class="footer-modern">
+      <div class="container footer-top">
+        <div class="row">
+          <!-- About -->
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <a href="index.html" class="footer-logo">MCV</a>
+            <p class="footer-desc">
+              Líderes en desarrollo de software de vanguardia. Transformamos
+              ideas en soluciones tecnológicas integrales para potenciar tu
+              negocio.
+            </p>
+            <div class="social-icons">
+              <a
+                href="https://www.facebook.com/profile.php?id=61576869090018"
+                class="social-icon-btn"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/mcv.sge/?hl=es"
+                class="social-icon-btn"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a
+                href="https://www.tiktok.com/@mcv_seguridad?lang=es"
+                class="social-icon-btn"
+                ><i class="bi bi-tiktok"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+            <h5 class="footer-heading">Enlaces</h5>
+            <ul class="footer-links">
+              <li>
+                <a href="historia.html"
+                  ><i class="bi bi-chevron-right"></i> Historia</a
+                >
+              </li>
+              <li>
+                <a href="servicios.html"
+                  ><i class="bi bi-chevron-right"></i> Servicios</a
+                >
+              </li>
+              <li>
+                <a href="proyectos.html"
+                  ><i class="bi bi-chevron-right"></i> Proyectos</a
+                >
+              </li>
+              <li>
+                <a href="precios.html"
+                  ><i class="bi bi-chevron-right"></i> Precios</a
+                >
+              </li>
+              <li>
+                <a href="clientes.html"
+                  ><i class="bi bi-chevron-right"></i> Clientes</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+            <h5 class="footer-heading">Servicios</h5>
+            <ul class="footer-links">
+              <li>
+                <a href="servicios.html"
+                  ><i class="bi bi-chevron-right"></i> Desarrollo Web</a
+                >
+              </li>
+              <li>
+                <a href="servicios.html"
+                  ><i class="bi bi-chevron-right"></i> Apps Móviles</a
+                >
+              </li>
+              <li>
+                <a href="servicios.html"
+                  ><i class="bi bi-chevron-right"></i> Desarrollo Web</a
+                >
+              </li>
+              <li>
+                <a href="servicios.html"
+                  ><i class="bi bi-chevron-right"></i> E-commerce</a
+                >
+              </li>
+              <li>
+                <a href="servicios.html"
+                  ><i class="bi bi-chevron-right"></i> Consultoría TI</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="col-lg-4 col-md-6">
+            <h5 class="footer-heading">Contacto</h5>
+            <ul class="footer-contact-info">
+              <li>
+                <i class="bi bi-geo-alt-fill"></i>
+                <span
+                  >Quito, Ecuador<br />Lucha de los pobres y casica luis tota
+                  s28-10</span
+                >
+              </li>
+              <li>
+                <i class="bi bi-telephone-fill"></i>
+                <span>
+                  <strong>Ventas:</strong> +593 998330153<br />
+                  <strong>Soporte:</strong> +593 997511386
+                </span>
+              </li>
+              <li>
+                <i class="bi bi-envelope-fill"></i>
+                <span>mcv.sge@gmail.com </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+              <p class="mb-0">
+                © 2026 MCV - Mallitaxi Code Vision. Todos los derechos
+                reservados.
+              </p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+              <p class="mb-0 text-white" style="font-size: 0.85rem">
+                Innovación Tecnológica al alcance de tu mano
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-content-custom">
+          <div class="modal-header modal-header-custom">
+            <h5 class="modal-title mb-0">Acceso Administrativo</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body modal-body-custom">
+            <form id="navbarLoginForm">
+              <div class="form-floating mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  id="navEmail"
+                  placeholder="name@example.com"
+                  required
+                />
+                <label for="navEmail">Correo Electrónico</label>
+              </div>
+              <div class="form-floating mb-4">
+                <input
+                  type="password"
+                  class="form-control"
+                  id="navPassword"
+                  placeholder="Password"
+                  required
+                />
+                <label for="navPassword">Contraseña</label>
+              </div>
+              <div
+                id="navbarLoginError"
+                class="alert alert-danger d-none mb-3 py-2 text-center"
+                role="alert"
+              ></div>
+              <button type="submit" class="btn btn-gold w-100 py-2 fw-bold">
+                Ingresar al Panel
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="js/login_modal.js"></script>
+    <script src="js/whatsapp.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
